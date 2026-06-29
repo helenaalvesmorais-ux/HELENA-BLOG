@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Oficial - Nossa Culpa</title>
+    <style>
+        /* Variáveis de Cores para facilitar a manutenção */
+        :root {
+            --bg-principal: #0a0b10;
+            --bg-card: #131520;
+            --neon-rosa: #ff0055;
+            --neon-azul: #00d2ff;
+            --texto-claro: #f5f5f7;
+            --texto-escuro: #8f92a1;
+        }
+
+        /* Configurações Gerais */
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Barra de Navegação Fixa */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(19, 21, 32, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--neon-rosa);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            box-sizing: border-box;
+        }
+
+        nav .logo {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-rosa);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--texto-claro);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--neon-azul);
+        }
+
+        /* Banner Principal / Hero */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), var(--bg-principal)), 
+                        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ91own7z5WOC0q5RMVhHehTevblpMzH0WbYS_treLRkQ&s=10') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px var(--neon-rosa), 0 0 40px rgba(255, 0, 85, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--texto-escuro);
+            max-width: 600px;
+        }
+
+        /* Container do Conteúdo (Layout em Grade) */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* 2 partes para posts, 1 para a sidebar */
+            gap: 30px;
+        }
+
+        /* Seção de Posts */
+        .posts-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .post-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 0, 85, 0.2);
+        }
+
+        .post-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 30px;
+        }
+
+        .post-tag {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--neon-rosa), #ff4b2b);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .post-content h2 {
+            margin: 0 0 15px 0;
+            font-size: 1.8rem;
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: var(--texto-escuro);
+            margin-bottom: 15px;
+        }
+
+        .post-content p {
+            line-height: 1.7;
+            color: #d1d2d6;
+        }
+
+        /* Sidebar (Coluna Lateral) */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .widget {
+            background-color: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 3px solid var(--neon-azul);
+        }
+
+        .widget h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--neon-azul);
+            margin-bottom: 20px;
+        }
+
+        .sobre-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .widget p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--texto-escuro);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #05060a;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 0.85rem;
+            color: var(--texto-escuro);
+            border-top: 1px solid #1a1c28;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">CULPA BLOG</a>
+        <ul>
+            <li><a href="#">Início</a></li>
+            <li><a href="#">Análises</a></li>
+            <li><a href="#">Trilhas</a></li>
+            <li><a href="#">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Nossa Culpa</h1>
+        <p>A velocidade das ruas, os segredos da noite e a intensidade de uma paixão proibida.</p>
+    </section>
+
+    <div class="container">
+        
+        <main class="posts-section">
+            
+            <article class="post-card">
+                <img class="post-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStiyefyxrnenVvxBcYsbsWj2xtY83OEeAvLVfH0v_Amw&s=10" alt="Carros na noite">
+                <div class="post-content">
+                    <span class="post-tag">Adrenalina</span>
+                    <h2>A Estética das Corridas de Rua no Filme</h2>
+                    <div class="post-meta">Por Helena | 28 de Junho de 2026</div>
+                    <p>As cenas noturnas cheias de neon, o ronco dos motores e a tensão das apostas ilegais não servem apenas como pano de fundo, mas refletem perfeitamente o caos e o perigo que os protagonistas enfrentam em suas vidas pessoais.</p>
+                </div>
+            </article>
+
+            <article class="post-card">
+                <img class="post-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCMNCnNxHS7FbwoABMcw3DOgNj9Y1B3Nko8dwdVxmw_w&s=10" alt="Luzes de festa neon">
+                <div class="post-content">
+                    <span class="post-tag">Trilha Sonora</span>
+                    <h2>As Músicas que Ditam o Ritmo do Drama</h2>
+                    <div class="post-meta">Por Helena | 26 de Junho de 2026</div>
+                    <p>A trilha sonora transita entre batidas eletrônicas aceleradas para os momentos de ação e melodias indie profundas para os encontros mais íntimos. Analisamos como cada faixa ajuda a construir a atmosfera do filme.</p>
+                </div>
+            </article>
+
+        </main>
+
+        <aside>
+            
+            <div class="widget">
+                <h3>Sobre o Blog</h3>
+                <img class="sobre-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTavVEqFldUtlqOfgsjKaVFCz4dBt5hG8WR1vMJPvG8sw&s=10" alt="Cidade à noite">
+                <p>Um espaço dedicado aos fãs que amam tramas intensas, romances arrebatadores e a atmosfera urbana e misteriosa das melhores produções cinematográficas.</p>
+            </div>
+
+            <div class="widget">
+                <h3>Categorias</h3>
+                <p>• Curiosidades de Elenco<br>• Teoria dos Livros<br>• Próximos Lançamentos<br>• Bastidores</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Culpa Blog. Desenvolvido com HTML & CSS avançado no VSCode.</p>
+    </footer>
+
+</body>
+</html>
